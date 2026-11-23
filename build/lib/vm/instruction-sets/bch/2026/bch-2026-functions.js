@@ -30,6 +30,12 @@ export const createOpDefine = ({ maximumFunctionIdentifierLength = ConsensusBch2
         finalState.functionTable[functionTableKey] = functionBody.slice();
         // eslint-disable-next-line functional/no-expression-statements, functional/immutable-data
         finalState.functionCount += 1;
+        /*
+         * The body is charged as pushed bytes, as the Functions CHIP and BCHN do
+         * (`metrics.TallyPushOp(body.size())` in `case OP_DEFINE`).
+         */
+        // eslint-disable-next-line functional/no-expression-statements, functional/immutable-data
+        finalState.metrics.stackPushedBytes += functionBody.length;
         return finalState;
     });
 });
